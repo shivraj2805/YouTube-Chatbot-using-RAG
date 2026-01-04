@@ -555,20 +555,7 @@ def main():
             help="Paste any YouTube video URL here"
         )
         
-        # Quick example URLs
-        with st.expander("📌 Try Example Videos", expanded=False):
-            st.markdown("""
-            <div style="font-size: 0.85rem; line-height: 1.8;">
-                <p>🎓 <strong>Educational:</strong></p>
-                <p style="margin-left: 1rem; color: #666;">Science, tutorials, lectures</p>
-                <p>🎬 <strong>Entertainment:</strong></p>
-                <p style="margin-left: 1rem; color: #666;">Reviews, vlogs, interviews</p>
-                <p>📊 <strong>Business:</strong></p>
-                <p style="margin-left: 1rem; color: #666;">Presentations, talks</p>
-            </div>
-            """, unsafe_allow_html=True)
-        
-        st.markdown("<div style='margin: 1rem 0;'></div>", unsafe_allow_html=True)
+       
         
         process_button = st.button(
             "🚀 Process Video", 
@@ -592,35 +579,7 @@ def main():
         
         st.markdown("---")
         
-        # Display video info with enhanced styling
-        if st.session_state.video_info:
-            st.markdown('''
-            <div style="text-align: center; margin: 0.5rem 0;">
-                <h3 style="color: #667eea; margin: 0;">
-                    <span class="icon-pulse">📊</span> Video Details
-                </h3>
-            </div>
-            ''', unsafe_allow_html=True)
-            
-            st.markdown("""
-            <div class="video-info">
-                <div style="text-align: center; margin-bottom: 1rem;">
-                    <span style="font-size: 2rem;">🎥</span>
-                </div>
-                <p style="margin: 0.5rem 0; font-size: 0.95rem;">📝 <strong>Title:</strong> {}</p>
-                <p style="margin: 0.5rem 0; font-size: 0.95rem;">👤 <strong>Author:</strong> {}</p>
-                {}
-                <div style="text-align: center; margin-top: 1rem;">
-                    <span style="background: rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.85rem;">
-                        ✅ Ready to Chat
-                    </span>
-                </div>
-            </div>
-            """.format(
-                st.session_state.video_info['title'],
-                st.session_state.video_info['author'],
-                f"<p style='margin: 0.5rem 0; font-size: 0.95rem;'>⏱️ <strong>Duration:</strong> {st.session_state.video_info['length'] // 60} minutes</p>" if st.session_state.video_info['length'] else ""
-            ), unsafe_allow_html=True)
+       
         
         st.markdown("---")
         st.markdown("### ⚙️ Actions")
@@ -682,7 +641,7 @@ def main():
                 Powered by Advanced AI
             </p>
             <p style="color: #999; font-size: 0.8rem; margin: 0.3rem 0;">
-                Made with ❤️ using Streamlit + LangChain
+                Made By Shivraj❤️
             </p>
             <div style="margin-top: 0.8rem;">
                 <span style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
@@ -874,17 +833,24 @@ def main():
             
             # Get response from chain
             with st.chat_message("assistant"):
-                with st.spinner("Thinking..."):
-                    try:
-                        response = st.session_state.chain.invoke(user_question)
-                        st.write(response)
-                        
-                        # Add to chat history
-                        st.session_state.chat_history.append((user_question, response))
-                    except Exception as e:
-                        error_msg = f"Error generating response: {str(e)}"
-                        st.error(error_msg)
-                        st.session_state.chat_history.append((user_question, error_msg))
+                # Check for greetings
+                greetings = ['hi', 'hello', 'hey', 'hii', 'hiii', 'hlo', 'greetings', 'good morning', 'good afternoon', 'good evening']
+                if user_question.lower().strip() in greetings:
+                    response = "Hello! How can I help you?"
+                    st.write(response)
+                    st.session_state.chat_history.append((user_question, response))
+                else:
+                    with st.spinner("Thinking..."):
+                        try:
+                            response = st.session_state.chain.invoke(user_question)
+                            st.write(response)
+                            
+                            # Add to chat history
+                            st.session_state.chat_history.append((user_question, response))
+                        except Exception as e:
+                            error_msg = f"Error generating response: {str(e)}"
+                            st.error(error_msg)
+                            st.session_state.chat_history.append((user_question, error_msg))
 
 
 if __name__ == "__main__":
